@@ -1,5 +1,4 @@
-name : run-unit-tests
-
+name : Build-and-test
 on: [push]
 
 jobs:

@@ -10,7 +10,7 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution 
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BookingTests", "BookingTests\BookingTests.csproj", "{91435DB1-331C-1DF1-25D3-B79F93B96BEF}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BookingAPI", "..\BookingAPI\BookingAPI.csproj", "{96D10714-35DF-462C-AF54-08D9FC11D75F}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BookingAPI", "BookingAPI\BookingAPI.csproj", "{96D10714-35DF-462C-AF54-08D9FC11D75F}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "RoomBooking", "Booking\RoomBooking.csproj", "{778A271D-D18F-2E99-CB90-128D076012F9}"
 EndProject
