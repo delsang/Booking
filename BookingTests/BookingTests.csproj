@@ -16,6 +16,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\Booking.csproj" />
+    <ProjectReference Include="..\Booking\RoomBooking.csproj" />
   </ItemGroup>
 
   <ItemGroup>

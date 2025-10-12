@@ -1,4 +1,5 @@
-﻿using static Booking;
+﻿using RoomBooking;
+using RoomBooking.Models;
 
 namespace BookingTests;
 

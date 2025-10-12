@@ -1,24 +1,12 @@
-﻿namespace RoomBooking;
+﻿using RoomBooking.Models;
+
+namespace RoomBooking;
 
 /// <summary>
 /// The booking system.
 /// </summary>
-public class Booking
-{
-    /// <summary>
-    /// The type of rooms available for booking.
-    /// </summary>
-    public enum RoomType { Single, Double }
-
-    /// <summary>
-    /// The rooms inventory.
-    /// </summary>
-    public class RoomsInventory
-    {
-        public required int Single { get; set; } = 7;
-        public required int Double { get; set; } = 3;
-    }
-
+public class Booking : IRoomBooking
+{ 
     /// <summary>.
     /// The rooms availability per date
     /// </summary>
