@@ -12,7 +12,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\Booking\Booking.csproj" />
+    <ProjectReference Include="..\Booking\RoomBooking.csproj" />
   </ItemGroup>
 
 </Project>

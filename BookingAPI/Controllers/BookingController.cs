@@ -1,5 +1,7 @@
-﻿using Microsoft.AspNetCore.Mvc;
-using static Booking;
+﻿using BookingAPI.Models;
+using Microsoft.AspNetCore.Mvc;
+using RoomBooking;
+using RoomBooking.Models;
 
 namespace BookingAPI.Controllers;
 
@@ -7,27 +9,32 @@ namespace BookingAPI.Controllers;
 [Route("v1/booking")]
 public class BookingController : Controller
 {
-    private readonly Booking _booking = new();
-    public class BookingDetails
-    {        
-        public required DateOnly Checkin { get; set; }
-        public required DateOnly Checkout { get; set; }
-        public required RoomType RoomType {  get; set; }
+    private readonly IRoomBooking _roomBooking;
 
-    }
+    public BookingController(IRoomBooking roomBooking)
+    {
+        _roomBooking = roomBooking;
+    }    
 
     [HttpPost]
     public IActionResult BookANight([FromBody] BookingDetails bookingDetails)
     {
-        _booking.BookRoom(bookingDetails.Checkin, bookingDetails.Checkout, bookingDetails.RoomType);
+        try
+        {
+            _roomBooking.BookRoom(bookingDetails.Checkin, bookingDetails.Checkout, bookingDetails.RoomType);
 
-        return Ok(new { message = "Booking successful." });
+            return Ok(new { message = "Booking successful." });
+        }
+        catch (Exception ex)
+        {
+            return BadRequest(ex.Message);
+        }
     }
 
     [HttpGet(Name = "{date}")]
     public RoomsInventory GetAvailability(DateOnly date)
     {
-        var result = _booking.RoomsAvailable(date);
+        var result = _roomBooking.RoomsAvailable(date);
         return result;
     }
 }

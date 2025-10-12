@@ -1,8 +1,11 @@
+using RoomBooking;
+
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.y
 
 builder.Services.AddControllers();
+builder.Services.AddSingleton<IRoomBooking, Booking>();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
