@@ -7,13 +7,17 @@ jobs:
     steps:
       - name : checkout
         uses: actions/checkout@v5
+
       - name: Setup .NET
         uses: actions/setup-dotnet@v4
         with:
           dotnet-version: '9.0.302'
+
       - name : Restore dependencies
-        run : dotnet restore
+        run : dotnet restore ./Booking.sln
+
       - name : build solution
-        run: dotnet build --configuration Release --no-restore
+        run: dotnet build ./Booking.sln -c Release --no-restore
+
       - name: Run unit tests
-        run: dotnet test --no-build --verbosity normal
+        run: dotnet test ./Booking.sln --no-build --verbosity normal
