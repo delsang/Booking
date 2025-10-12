@@ -1,4 +1,4 @@
-﻿Console.WriteLine("Welcome!");
+﻿namespace RoomBooking;
 
 /// <summary>
 /// The booking system.
@@ -28,7 +28,7 @@ public class Booking
     /// Proceeds to date validation, checks the room availability and books a room for a given date range.
     /// </summary>
     public void BookRoom(DateOnly checkinDate, DateOnly checkoutDate, RoomType roomType)
-    {     
+    {
         if (!HasValidBookingPeriod(checkinDate, checkoutDate))
         {
             throw new Exception($"Cannot book at given dates");
@@ -59,7 +59,7 @@ public class Booking
         }
         else
         {
-            return new RoomsInventory() { Double = 3, Single = 7 };        
+            return new RoomsInventory() { Double = 3, Single = 7 };
         }
     }
 
@@ -92,16 +92,16 @@ public class Booking
                 break;
         }
     }
-  
+
     private bool HasValidBookingPeriod(DateOnly checkinDate, DateOnly checkoutDate)
     {
         if (checkinDate < DateOnly.FromDateTime(DateTime.Today)
             || checkinDate > checkoutDate
             || checkinDate == checkoutDate)
-        { 
-            return false; 
+        {
+            return false;
         }
-         
+
         return true;
     }
 
@@ -111,7 +111,7 @@ public class Booking
         {
             return true;
         }
-        
+
         var remaining = roomType switch
         {
             RoomType.Single => RoomInventoryByDate[bookingDate].Single,
@@ -119,6 +119,6 @@ public class Booking
             _ => 0
         };
 
-        return remaining > 0;        
+        return remaining > 0;
     }
 }
