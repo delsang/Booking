@@ -44,8 +44,7 @@ public class Booking
 
         for (var date = checkinDate; date < checkoutDate; date = date.AddDays(1))
         {
-            BookRoomForOneNight(checkinDate, roomType);
-            checkinDate = checkinDate.AddDays(1);
+            BookRoomForOneNight(date, roomType);
         }
     }
 
