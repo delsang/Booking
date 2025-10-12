@@ -1,0 +1,20 @@
+name : run-unit-tests
+
+on: [push]
+
+jobs:
+  run-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - name : checkout
+        uses: actions/checkout@v5
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '9.0.302'
+      - name : Restore dependencies
+        run : dotnet restore
+      - name : build solution
+        run: dotnet build --configuration Release --no-restore
+      - name: Run unit tests
+        run: dotnet test --no-build --verbosity normal
