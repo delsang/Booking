@@ -1,4 +1,4 @@
-# Rome2Rio - Take Home Exercise
+# Take Home Exercise
 
 ## Overview
 This project implements a simple booking system that allows the user to manage hotel room availability by date.
