@@ -3,7 +3,7 @@
 /// <summary>
 /// The booking system.
 /// </summary>
-public static class Booking
+public class Booking
 {
     /// <summary>
     /// The type of rooms available for booking.
@@ -22,12 +22,12 @@ public static class Booking
     /// <summary>.
     /// The rooms availability per date
     /// </summary>
-    public static Dictionary<DateOnly, RoomsInventory> RoomInventoryByDate = new Dictionary<DateOnly, RoomsInventory>();
+    public Dictionary<DateOnly, RoomsInventory> RoomInventoryByDate = new Dictionary<DateOnly, RoomsInventory>();
 
     /// <summary>
     /// Proceeds to date validation, checks the room availability and books a room for a given date range.
     /// </summary>
-    public static void BookRoom(DateOnly checkinDate, DateOnly checkoutDate, RoomType roomType)
+    public void BookRoom(DateOnly checkinDate, DateOnly checkoutDate, RoomType roomType)
     {     
         if (!HasValidBookingPeriod(checkinDate, checkoutDate))
         {
@@ -52,7 +52,7 @@ public static class Booking
     /// <summary>
     /// Returns the inventory of rooms available for a given date.
     /// </summary>
-    public static RoomsInventory RoomsAvailable(DateOnly bookingDate)
+    public RoomsInventory RoomsAvailable(DateOnly bookingDate)
     {
         if (RoomInventoryByDate.ContainsKey(bookingDate))
         {
@@ -64,7 +64,7 @@ public static class Booking
         }
     }
 
-    private static void BookRoomForOneNight(DateOnly bookingDate, RoomType roomType)
+    private void BookRoomForOneNight(DateOnly bookingDate, RoomType roomType)
     {
         if (!RoomInventoryByDate.ContainsKey(bookingDate))
         {
@@ -81,7 +81,7 @@ public static class Booking
         }
     }
 
-    private static void UpdateRoomAvailability(DateOnly bookingDate, RoomType roomType)
+    private void UpdateRoomAvailability(DateOnly bookingDate, RoomType roomType)
     {
         switch (roomType)
         {
@@ -94,7 +94,7 @@ public static class Booking
         }
     }
   
-    private static bool HasValidBookingPeriod(DateOnly checkinDate, DateOnly checkoutDate)
+    private bool HasValidBookingPeriod(DateOnly checkinDate, DateOnly checkoutDate)
     {
         if (checkinDate < DateOnly.FromDateTime(DateTime.Today)
             || checkinDate > checkoutDate
@@ -106,7 +106,7 @@ public static class Booking
         return true;
     }
 
-    private static bool HasRoomsAvailableForBooking(DateOnly bookingDate, RoomType roomType)
+    private bool HasRoomsAvailableForBooking(DateOnly bookingDate, RoomType roomType)
     {
         if (!RoomInventoryByDate.ContainsKey(bookingDate))
         {
