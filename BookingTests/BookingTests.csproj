@@ -15,8 +15,8 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\..\..\..\..\coding\Booking\Booking.csproj" />
-    <ProjectReference Include="..\Booking\Booking.csproj" />
+    <ProjectReference Include="..\Booking.csproj" />
+    <ProjectReference Include="..\Booking\RoomBooking.csproj" />
   </ItemGroup>
 
   <ItemGroup>
